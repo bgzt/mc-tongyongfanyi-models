@@ -24,6 +24,10 @@
 - 上下文窗口统一 1536；本地模型闲置 10 分钟自动释放显存
 - 只在游戏内设置页选模型，不要手动改 Ollama 目录
 
+## 想自己做一个模型包？
+
+完整流程见 [PACKAGING.md](PACKAGING.md)：从下载 GGUF、用 Ollama 封装成 `tyfy-*` 命名模型、放进模组工程目录，到 `./gradlew modelPack` 打出 zip 并发布，一步步都有。
+
 ## License
 
 本仓库的打包产物与说明文档以 [Apache-2.0](LICENSE) 开源。
