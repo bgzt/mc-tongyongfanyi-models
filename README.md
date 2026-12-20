@@ -19,10 +19,10 @@
 
 | 文件 | 模型 | 体积 | 特点 |
 |---|---|---|---|
-| `tongyongfanyi-model-qwen35-vision-0.8b.zip` | Qwen3.5 0.8B Q4_K_M 视觉版 | ~703 MB | 最小巧，翻译 + 识图兼顾，显存占用低 |
+| `tongyongfanyi-model-qwen35-vision-0.8b.zip` | Qwen3.5 0.8B Q4_K_M 视觉版（官方多模态） | ~703 MB | 最小巧，翻译 + 识图兼顾，显存占用低 |
 | `tongyongfanyi-model-qwen35-vision-2b.zip` | Qwen3.5 2B Q4_K_M 视觉版 | ~1.81 GB | 翻译质量更好，视觉塔更大（识图更准） |
 
-模组内模型名：`tyfy-qwen35v:0.8b` / `tyfy-qwen35v:2b`。两者都是 Q4_K_M 量化 + projector 视觉塔，Apache-2.0。
+模组内模型名：`tyfy-qwen35v:0.8b` / `tyfy-qwen35v:2b`。两者都是 Q4_K_M 量化 + projector 视觉塔，Apache-2.0。0.8B 视觉版使用官方 Qwen3.5-0.8B 原生多模态权重（unsloth GGUF，2026-12-20 重新制作）；2B 视觉版仍是社区 jev-vision 2B 转换版。
 
 ### 纯文本版（翻译专用）
 
@@ -46,9 +46,15 @@
 
 完整流程见 [PACKAGING.md](PACKAGING.md)：从下载 GGUF、用 Ollama 封装成 `tyfy-*` 命名模型、放进模组工程目录，到 `./gradlew modelPack` 打出 zip 并发布，一步步都有。
 
+## 更新记录
+
+- **2026-12-20**：`tongyongfanyi-model-qwen35-vision-0.8b.zip` 重做，改用官方 Qwen3.5-0.8B 原生多模态（Q4_K_M + mmproj-F16）。
+  旧包基于 jev-vision 视觉决策微调模型（自带「只输出选项字母」system 提示与 `num_predict=8`），做翻译会出现乱码、大写残留、数字枚举、复读；
+  新包已去掉这些内容与旧的 decision 能力标记，模型名不变（`tyfy-qwen35v:0.8b`），把旧 zip 换掉重启即可自动重解包。
+
 ## License
 
 本仓库的打包产物与说明文档以 [Apache-2.0](LICENSE) 开源。
 
-- **Qwen3.5** 系列模型版权归阿里通义千问所有，遵循其官方 **Apache-2.0** 模型协议（见 [Qwen/Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B)）。视觉版由 Ollama 社区 [nikspence/jev-vision](https://ollama.com/nikspence/jev-vision-0.8b) 基于 Qwen3.5 量化转换，同样为 Apache-2.0。
+- **Qwen3.5** 系列模型版权归阿里通义千问所有，遵循其官方 **Apache-2.0** 模型协议（见 [Qwen/Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B)）。0.8B 视觉版使用官方 Qwen3.5-0.8B 多模态权重（GGUF 由 [unsloth/Qwen3.5-0.8B-GGUF](https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF) 转换，主模型 Q4_K_M + 视觉塔 mmproj-F16）；2B 视觉版由 Ollama 社区 nikspence/jev-vision 基于 Qwen3.5 量化转换，同样为 Apache-2.0。
 - **混元 HY-MT2** 模型版权归腾讯所有，遵循腾讯混元自身的模型协议，使用前请自行查阅。
