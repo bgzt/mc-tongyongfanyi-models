@@ -87,6 +87,8 @@ qwen35q3: [suffix: 'qwen35-q3', id: 'tyfy-qwen35:0.8b-q3',
 
 | 变体（-Pbundle=） | 模型名 | 来源 |
 |---|---|---|
+| `qwen35v08` | `tyfy-qwen35v:0.8b` | unsloth/Qwen3.5-0.8B-GGUF（Q4_K_M）+ mmproj-F16（官方多模态视觉） |
+| `qwen35v2b` | `tyfy-qwen35v:2b` | unsloth/Qwen3.5-2B-GGUF（Q4_K_M）+ mmproj-F16（官方多模态视觉） |
 | `qwen35q3` | `tyfy-qwen35:0.8b-q3` | unsloth/Qwen3.5-0.8B-GGUF（Q3_K_M） |
 | `qwen35q4` | `tyfy-qwen35:0.8b` | unsloth/Qwen3.5-0.8B-GGUF（Q4_K_M） |
 | `qwen35q8` | `tyfy-qwen35:0.8b-q8` | unsloth/Qwen3.5-0.8B-GGUF（Q8_0） |
